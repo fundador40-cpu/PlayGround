@@ -118,36 +118,6 @@ function perform(id){
  if(state.enemyHp<=0){setTimeout(victory,550);return}
  setTimeout(enemyTurn,620);
 }
-function victory(){
- if(state.over)return;
- state.busy=false;const defeated=currentEnemy().name;const reward=state.wave===2?24:16;
- state.xp+=reward;let leveled=false;
- while(state.xp>=state.nextXp){state.xp-=state.nextXp;state.level++;state.nextXp+=20;state.maxHp+=7;state.maxMp+=3;state.hp=Math.min(state.maxHp,state.hp+10);state.mp=Math.min(state.maxMp,state.mp+6);leveled=true}
- if(state.wave<2){state.hp=Math.min(state.maxHp,state.hp+7);state.mp=Math.min(state.maxMp,state.mp+4);state.potions=Math.min(3,state.potions+1);setLog(`${defeated} cae. +${reward} XP; recuperas fuerzas antes de avanzar.`,leveled?'¡NIVEL NUEVO!':'VICTORIA');toast(leveled?'¡Has subido de nivel!':`+${reward} XP · +1 elixir`);state.wave++;state.enemyMax=enemies[state.wave].max;state.enemyHp=state.enemyMax;state.enemyMove=0;state.enemyStatus='';state.statusTurns=0;state.guard=0;state.evasion=false;state.stunned=false;state.turn=1;update();return}
- state.over=true;state.won=true;setLog(`El sello se rompe. ${defeated} desaparece entre la ceniza.`,'EL VELO HA CAÍDO');update();setTimeout(()=>showModal(true),350);
-}
-function showModal(win){
- const text=win?`Las ruinas callan. Has sobrevivido a los tres guardianes y el Velo se disipa sobre Valebris.`:`Aren cae entre las piedras antiguas. Los guardianes vuelven a dormir… por ahora.`;
- $('#overlay').innerHTML=`<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-kicker">${win?'Crónica completada':'El destino aguarda'}</div><h2>${win?'El Velo se rompe':'La sombra te reclama'}</h2><p>${text}</p><div class="modal-stats"><span>✦ Nivel ${state.level}</span><span>⚔ ${state.wave+1} encuentros</span><span>◈ ${state.xp} XP</span></div><button class="modal-btn" id="restartBtn">${win?'Volver a jugar':'Intentarlo de nuevo'}</button></div></div>`;
- $('#restartBtn').addEventListener('click',restart);
-}
-function restart(){
- Object.assign(state,{wave:0,turn:1,level:1,hp:36,maxHp:36,mp:18,maxMp:18,xp:0,nextXp:30,potions:2,weapon:'sword',enemyHp:48,enemyMax:48,enemyMove:0,enemyStatus:'',statusTurns:0,guard:0,evasion:false,focus:0,stunned:false,busy:false,over:false,won:false});
- $('#overlay').innerHTML='';setLog('El guardián despierta. Elige tu arma y prepara el primer golpe.');update();
-}
-document.querySelectorAll('.weapon-btn').forEach(btn=>btn.addEventListener('click',()=>{
- if(state.busy||state.over)return;
- if(state.weapon!==btn.dataset.weapon){state.weapon=btn.dataset.weapon;update();toast(`Estilo equipado: ${styles[state.weapon].name}`);playTone(300,.09)}
-}));
-$('#actions').addEventListener('click',ev=>{const btn=ev.target.closest('[data-action]');if(btn&&!btn.disabled)perform(btn.dataset.action)});
-$('#soundBtn').addEventListener('click',()=>{state.sound=!state.sound;$('#soundBtn').textContent=state.sound?'♫':'♩';$('#soundBtn').title=state.sound?'Desactivar sonido':'Activar sonido';toast(state.sound?'Efectos activados':'Efectos desactivados');playTone(440,.1)});
-document.addEventListener('keydown',ev=>{
- if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
- if(['1','2','3','4','5'].includes(ev.key)){const b=$(`[data-action]:nth-child(${Number(ev.key)})`);if(b&&!b.disabled)perform(b.dataset.action)}
- if(ev.key.toLowerCase()==='m')$('#soundBtn').click();
-});
-update();
-}
 function enemyTurn(){
  if(state.over)return;
  const e=currentEnemy();
