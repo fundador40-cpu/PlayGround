@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>UMBRA — Crónicas del Velo</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#17181b;--panel2:#1d1e22;--line:#343237;--muted:#a19ca1;--paper:#f0e9dd;--gold:#d8aa61;--red:#d45e4d;--teal:#78b9ad;--violet:#a88add;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29232a 0,#121316 48%,#0d0e10 100%);color:var(--paper);font:14px/1.45 var(--sans);min-height:100vh}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.app{max-width:1440px;margin:auto;padding:20px 34px 26px}.topbar{height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;margin-bottom:19px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:37px;height:37px;border:1px solid #8e6e49;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:21px var(--serif);box-shadow:inset 0 0 15px #d8aa611c}.brand-name{font:700 14px var(--serif);letter-spacing:.24em}.brand-sub{font-size:9px;letter-spacing:.25em;color:#9e9690;margin-top:3px}.top-meta{display:flex;align-items:center;gap:23px;color:#c3b9ab;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.meta-item{display:flex;align-items:center;gap:8px}.meta-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #d8aa6180}.icon-btn{border:1px solid var(--line);background:#ffffff08;width:35px;height:35px;border-radius:50%;cursor:pointer;color:#bbb}.chapter-line{display:flex;justify-content:space-between;align-items:end;margin:0 0 13px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}.chapter-title{font:25px/1.1 var(--serif);margin:4px 0 0;letter-spacing:.015em}.chapter-progress{color:#aaa2a0;font-size:11px;letter-spacing:.1em}.layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(290px,.78fr);gap:15px;align-items:stretch}.scene-wrap{position:relative;min-height:443px;overflow:hidden;border:1px solid #4a3e37;border-radius:5px;background:#1a1b1e;box-shadow:0 16px 48px #0007}.scene{position:absolute;inset:0;background:linear-gradient(180deg,#0d1017 0%,#20212a 42%,#443c39 70%,#1c1a1b 100%);overflow:hidden}.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 53% 49%,#e0ad6840 0%,#bc775322 17%,transparent 42%),linear-gradient(90deg,#0b0c11b8,transparent 33%,transparent 70%,#0b0c11a8)}.moon{position:absolute;top:10%;left:58%;width:70px;height:70px;border-radius:50%;background:#dfc8a9;opacity:.76;box-shadow:0 0 45px #e6c79a88,0 0 100px #d2a87244}.distant-tower{position:absolute;bottom:32%;left:11%;width:105px;height:190px;background:linear-gradient(90deg,#101117,#25232a 54%,#15151b);clip-path:polygon(35% 0,65% 0,68% 13%,100% 20%,100% 100%,0 100%,0 20%,32% 13%)}.distant-tower:after{content:"";position:absolute;left:45%;top:14%;width:10px;height:22px;background:#d6a86a;box-shadow:0 45px #c7935d,0 90px #c7935d}.arches{position:absolute;bottom:28%;right:3%;width:35%;height:43%;border:16px solid #15151a;border-bottom:0;border-radius:48% 48% 0 0;opacity:.8}.arches:before,.arches:after{content:"";position:absolute;top:0;bottom:-10px;width:13px;background:#17171b}.arches:before{left:28%}.arches:after{right:28%}.ruin{position:absolute;bottom:27%;left:38%;width:75px;height:145px;background:#29252a;clip-path:polygon(0 10%,50% 0,100% 12%,85% 100%,18% 100%)}.ground{position:absolute;bottom:0;height:35%;width:100%;background:linear-gradient(180deg,#282225,#141417 72%);clip-path:polygon(0 18%,24% 7%,49% 22%,75% 4%,100% 17%,100% 100%,0 100%)}.ground:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(169deg,transparent 0 29px,#6a4e3d15 30px 31px,transparent 33px 56px)}.mist{position:absolute;inset:45% -20% 20%;background:linear-gradient(180deg,transparent,#d8c6b122 28%,transparent 80%);filter:blur(16px);animation:drift 9s ease-in-out infinite alternate}.scene-vignette{position:absolute;inset:0;box-shadow:inset 0 0 110px #000b,inset 0 -55px 90px #08080bd9;pointer-events:none}.scene-label{position:absolute;top:17px;left:19px;z-index:4;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e1caa8;background:#111216a8;border:1px solid #ffffff24;padding:7px 10px}.scene-label:before{content:"";display:inline-block;width:6px;height:6px;background:#d98a62;border-radius:50%;margin-right:8px;box-shadow:0 0 8px #d98a62}.first-person-blade{position:absolute;z-index:2;bottom:-17px;left:16%;width:105px;height:220px;opacity:.78;transform:rotate(22deg);filter:drop-shadow(0 0 10px #d19c5940);transition:transform .35s}.first-person-blade:before{content:"";position:absolute;width:18px;height:175px;left:40px;background:linear-gradient(90deg,#3b3330,#b8a78d 42%,#e3d3b5 52%,#51443e);clip-path:polygon(30% 0,72% 0,100% 82%,50% 100%,0 82%)}.first-person-blade:after{content:"";position:absolute;top:161px;left:17px;width:65px;height:15px;background:#8b6441;border:2px solid #d5aa6b;border-radius:8px;box-shadow:0 17px 0 -4px #46332c}.enemy-stage{position:absolute;z-index:2;bottom:18%;left:50%;transform:translateX(-50%);height:73%;width:min(43%,290px);display:flex;align-items:end;justify-content:center;transition:transform .25s,filter .25s}.enemy-stage.hit{animation:hit .35s}.enemy-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 13px #000a)}.enemy-nameplate{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);z-index:3;text-align:center;min-width:220px;text-shadow:0 2px 6px #000}.enemy-nameplate strong{font:21px var(--serif);letter-spacing:.03em}.enemy-nameplate span{display:block;color:#d4a875;font-size:9px;letter-spacing:.23em;text-transform:uppercase;margin-top:2px}.intent{position:absolute;z-index:4;right:9%;top:21%;padding:8px 11px;background:#141317cc;border:1px solid #bb765c70;border-radius:3px;color:#edc8a9;font-size:10px;letter-spacing:.08em}.intent b{color:#e18464}.combat-sidebar{border:1px solid var(--line);background:linear-gradient(155deg,#1b1c20,#141518);border-radius:5px;padding:19px 18px;display:flex;flex-direction:column;min-height:443px}.sidebar-top{display:flex;justify-content:space-between;align-items:start}.mini-label{font-size:9px;letter-spacing:.19em;color:#9e9690;text-transform:uppercase}.enemy-hp-num{font:15px var(--serif);color:#e5d7c6}.health-track{height:7px;background:#363034;border-radius:9px;margin:12px 0 8px;overflow:hidden}.health-fill{height:100%;width:100%;background:linear-gradient(90deg,#a8413c,#e2785c);border-radius:9px;transition:width .35s}.boss-row{display:flex;justify-content:space-between;font-size:10px;color:#b1a7a0}.turn-intent{display:flex;gap:10px;align-items:center;background:#201d20;border-left:2px solid #bb795b;padding:9px 10px;margin:16px 0 18px;font-size:11px;color:#c5b9ab}.intent-icon{font-size:16px;color:#e6a679}.section-title{font-size:9px;letter-spacing:.19em;color:#a49c97;text-transform:uppercase;margin:0 0 9px}.hero-card{padding:12px;background:#121316;border:1px solid #302e31;border-radius:4px;margin-bottom:17px}.hero-head{display:flex;justify-content:space-between;align-items:center}.hero-name{font:17px var(--serif)}.level-tag{font-size:9px;color:var(--gold);letter-spacing:.12em;border:1px solid #735b3c;padding:3px 6px}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px;margin-top:11px}.stat-line{font-size:10px;color:#9e9894;display:flex;justify-content:space-between}.stat-line strong{font-size:11px;color:#e1d7ca;font-weight:600}.meter{height:4px;background:#383438;margin-top:5px;border-radius:4px;overflow:hidden}.meter i{height:100%;display:block;background:linear-gradient(90deg,#983d3e,#d66351);transition:width .3s}.meter.mana i{background:linear-gradient(90deg,#6553a2,#a88add)}.meter.xp i{background:linear-gradient(90deg,#96723e,#d8aa61)}.divider{height:1px;background:#ffffff12;margin:14px 0}.weapon-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.weapon-label span:last-child{font-size:9px;color:#8f8781}.weapon-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.weapon-btn{background:#1b1b1f;border:1px solid #37343a;border-radius:3px;padding:8px 4px;cursor:pointer;font-size:10px;color:#a9a09a;transition:.16s}.weapon-btn span{display:block;font-size:15px;margin-bottom:2px}.weapon-btn.active{background:#32291f;border-color:#a78350;color:#f0d7ab;box-shadow:inset 0 0 14px #c5964a17}.weapon-note{font-size:9px;color:#9b928d;margin:8px 0 0;min-height:26px}.objective{margin-top:auto;border-top:1px solid #ffffff12;padding-top:12px;display:flex;gap:9px;color:#a9a09a;font-size:10px}.objective b{color:#d9b477;font-weight:500}.objective-icon{color:#d9b477}.battle-log{margin-top:15px;min-height:40px;border:1px solid #2f2c30;background:#131417;border-radius:4px;padding:10px 13px;display:flex;align-items:center;gap:11px;color:#c1b6ab;font-size:11px}.log-mark{font:17px var(--serif);color:var(--gold)}.log-text{flex:1}.log-turn{color:#827b78;font-size:9px;letter-spacing:.12em;white-space:nowrap}.actions-area{margin-top:16px}.actions-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.actions-heading{font:17px var(--serif);letter-spacing:.02em}.action-tip{font-size:10px;color:#827b78}.actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.action-btn{position:relative;min-height:74px;border-radius:4px;border:1px solid #373438;background:linear-gradient(145deg,#202024,#18191c);padding:10px 10px 9px;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,background .16s;overflow:hidden}.action-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#a98552;background:#29251f}.action-btn:disabled{opacity:.42;cursor:not-allowed}.action-btn .action-icon{font-size:17px;color:#d7ad72;display:inline-block;vertical-align:middle;margin-right:6px}.action-btn .action-title{font:14px var(--serif);display:inline-block}.action-btn .action-desc{font-size:9px;color:#a29a94;margin-top:7px;line-height:1.35}.action-key{position:absolute;bottom:7px;right:8px;color:#77716d;font-size:9px}.action-btn .action-cost{position:absolute;top:8px;right:8px;font-size:9px;color:#a998db}.action-btn.primary{border-color:#74603f;background:linear-gradient(145deg,#29251e,#201f1e)}.bottom-bar{margin-top:16px;display:flex;justify-content:space-between;color:#6f6a68;font-size:9px;letter-spacing:.1em}.bottom-bar span:last-child{color:#988d7e}.modal-backdrop{position:fixed;inset:0;z-index:20;background:#09090bc9;display:grid;place-items:center;padding:20px;backdrop-filter:blur(6px)}.modal{max-width:510px;width:100%;background:#19191d;border:1px solid #69543c;padding:27px 28px;border-radius:5px;text-align:center;box-shadow:0 20px 80px #000}.modal-kicker{font-size:10px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}.modal h2{font:32px var(--serif);margin:8px 0}.modal p{color:#b4aaa0;line-height:1.6;font-size:13px}.modal-stats{display:flex;justify-content:center;gap:24px;color:#d2b37e;font-size:11px;margin:18px 0}.modal-btn{border:1px solid #b48b51;background:#a77b43;color:#171411;padding:11px 22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;border-radius:3px}.modal-btn:hover{background:#d0a563}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translate(-50%,-20px);padding:9px 14px;background:#29231d;border:1px solid #8a6a42;border-radius:3px;color:#eed5a9;font-size:11px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.shake{animation:shake .3s}.heal-flash{animation:heal .55s}@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(6%)}}@keyframes hit{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 13px));filter:brightness(1.7)}65%{transform:translateX(calc(-50% + 6px))}}@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes heal{50%{box-shadow:0 0 28px #64cba455}}
+@media(max-width:900px){.app{padding:15px 18px 22px}.layout{grid-template-columns:minmax(0,1.4fr) minmax(270px,.9fr)}.combat-sidebar{padding:15px 13px}.scene-wrap{min-height:400px}.actions{grid-template-columns:repeat(3,1fr)}.action-btn{min-height:68px}.actions .action-btn:nth-child(4),.actions .action-btn:nth-child(5){grid-column:auto}}
+@media(max-width:650px){.app{padding:10px 11px 24px}.topbar{height:49px;margin-bottom:13px}.brand-mark{width:31px;height:31px}.brand-name{font-size:12px}.top-meta{gap:10px;font-size:9px}.top-meta .meta-item:nth-child(2){display:none}.icon-btn{width:31px;height:31px}.chapter-title{font-size:21px}.chapter-progress{font-size:9px}.layout{grid-template-columns:1fr;gap:9px}.scene-wrap{min-height:320px}.enemy-stage{height:72%;width:48%;bottom:18%}.enemy-nameplate strong{font-size:18px}.intent{top:19%;right:5%;font-size:9px}.first-person-blade{left:5%;transform:scale(.8) rotate(22deg);transform-origin:bottom left}.combat-sidebar{min-height:0;padding:14px}.hero-card{margin-bottom:13px}.objective{margin-top:13px}.battle-log{margin-top:9px;padding:9px 10px}.actions-area{margin-top:13px}.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.action-btn{min-height:67px;padding:8px}.action-btn .action-title{font-size:13px}.action-tip{max-width:130px;text-align:right}.bottom-bar{font-size:8px}.scene-label{top:12px;left:12px}.moon{width:53px;height:53px}}
+@media(max-width:360px){.top-meta{gap:6px}.brand{gap:8px}.actions{grid-template-columns:1fr 1fr}.scene-wrap{min-height:285px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">UMBRA</div><div class="brand-sub">CRÓNICAS DEL VELO</div></div></div><div class="top-meta"><div class="meta-item"><i class="meta-dot"></i><span>LA MARCHA DE CENIZA</span></div><div class="meta-item">DÍA <span id="dayNum">01</span> · NOCHE</div><button class="icon-btn" id="soundBtn" aria-label="Activar sonido" title="Sonido">♫</button></div></header>
+<div class="chapter-line"><div><div class="eyebrow">Capítulo I &nbsp;·&nbsp; Las ruinas del Velo</div><h1 class="chapter-title" id="chapterTitle">El guardián de la cripta</h1></div><div class="chapter-progress" id="progressText">ENCUENTRO &nbsp; 01 <span style="color:#645b56">/</span> 03</div></div>
+<main class="layout">
+<section class="scene-wrap" aria-label="Escena de combate"><div class="scene"><div class="moon"></div><div class="distant-tower"></div><div class="arches"></div><div class="ruin"></div><div class="ground"></div><div class="mist"></div></div><div class="scene-label" id="sceneLabel">Cripta del Velo · Nivel I</div><div class="first-person-blade" id="bladeArt"></div><div class="enemy-stage" id="enemyArt"></div><div class="intent" id="intentBubble">PREPARA <b>UN GOLPE</b></div><div class="enemy-nameplate"><strong id="enemyName">Centinela hueco</strong><span id="enemyType">No muerto · Élite</span></div><div class="scene-vignette"></div></section>
+<aside class="combat-sidebar"><div class="sidebar-top"><div><div class="mini-label">Amenaza actual</div><div class="enemy-hp-num" id="enemyHpText">48 / 48 PV</div></div><div class="level-tag" id="enemyLevel">ÉLITE · N. 2</div></div><div class="health-track"><div class="health-fill" id="enemyHpBar"></div></div><div class="boss-row"><span id="enemyTrait">Armadura de piedra</span><span id="enemyStatus"></span></div><div class="turn-intent"><span class="intent-icon">⚔</span><span id="intentText">El centinela prepara un golpe pesado.</span></div>
+<div class="section-title">Tu viajero</div><div class="hero-card" id="hero-card"><div class="hero-head"><div class="hero-name">Aren de Valebris</div><span class="level-tag" id="levelText">NIVEL 1</span></div><div class="hero-stats"><div><div class="stat-line"><span>Vitalidad</span><strong id="hpText">36 / 36</strong></div><div class="meter"><i id="hpBar" style="width:100%"></i></div></div><div><div class="stat-line"><span>Esencia</span><strong id="mpText">18 / 18</strong></div><div class="meter mana"><i id="mpBar" style="width:100%"></i></div></div><div><div class="stat-line"><span>Experiencia</span><strong id="xpText">0 / 30</strong></div><div class="meter xp"><i id="xpBar" style="width:0%"></i></div></div><div><div class="stat-line"><span>Elixires</span><strong id="potionText">2 disponibles</strong></div><div class="stat-line" style="margin-top:5px"><span>Guardia</span><strong id="guardText">Sin defensa</strong></div></div></div></div>
+<div class="weapon-label"><span class="section-title" style="margin:0">Arsenal &amp; estilo</span><span>CAMBIA EN TU TURNO</span></div><div class="weapon-switch"><button class="weapon-btn active" data-weapon="sword"><span>⚔</span>Espada</button><button class="weapon-btn" data-weapon="staff"><span>✧</span>Báculo</button><button class="weapon-btn" data-weapon="bow"><span>➶</span>Arco</button></div><p class="weapon-note" id="weaponNote">Equilibrio: golpes fiables y una guardia firme.</p><div class="objective"><span class="objective-icon">✧</span><span><b>Objetivo:</b> vence a los tres guardianes y rompe el sello del Velo.</span></div></aside>
+</main>
+<div class="battle-log"><span class="log-mark">❝</span><span class="log-text" id="logText">El guardián despierta. Elige tu arma y prepara el primer golpe.</span><span class="log-turn" id="turnLabel">TU TURNO</span></div>
+<section class="actions-area"><div class="actions-head"><div class="actions-heading">¿Qué harás?</div><div class="action-tip" id="actionTip">Cada decisión cuenta. El enemigo responderá al final de tu turno.</div></div><div class="actions" id="actions"></div></section>
+<footer class="bottom-bar"><span>UMBRA &nbsp;·&nbsp; UNA CRÓNICA DE ACERO Y HECHICERÍA</span><span>GUARDADO AUTOMÁTICO EN ESTA SESIÓN</span></footer>
+</div><div id="overlay"></div><div class="toast" id="toast"></div>
+<script>
+'use strict';
+const enemies = [
+ {name:'Centinela hueco',type:'No muerto · Élite',trait:'Armadura de piedra',hp:48,max:48,damage:8,scene:'Cripta del Velo · Nivel I',moves:[{name:'Golpe pesado',tell:'El centinela prepara un golpe pesado.',label:'PREPARA',short:'UN GOLPE',damage:8},{name:'Tajo de alabarda',tell:'La alabarda gira en un arco ancho.',label:'ALABARDA',short:'EN GIRO',damage:10}]},
+ {name:'Bruja de la ceniza',type:'Arcanista · Maldita',trait:'Vulnerable al acero',hp:61,max:61,damage:7,scene:'Claustro de las brasas · Nivel II',moves:[{name:'Llama negra',tell:'La bruja concentra fuego oscuro.',label:'CANALIZA',short:'FUEGO NEGRO',damage:8},{name:'Agujas de hueso',tell:'Un enjambre de astillas busca tu guardia.',label:'PREPARA',short:'ASTILLAS',damage:7}]},
+ {name:'Caballero del Velo',type:'Guardián · Jefe',trait:'El sello lo fortalece',hp:82,max:82,damage:10,scene:'Santuario del Velo · Nivel III',moves:[{name:'Ejecución',tell:'El caballero alza su espada con ambas manos.',label:'PREPARA',short:'EJECUCIÓN',damage:11},{name:'Estallido umbrío',tell:'El sello se agrieta y libera energía.',label:'CANALIZA',short:'ESTALLIDO',damage:9}]}
+];
+const styles = {
+ sword:{name:'Espada',note:'Equilibrio: golpes fiables y una guardia firme.',attacks:[['slash','Tajo','⚔','Daño constante · 9–12'],['bash','Golpe de escudo','◈','Puede interrumpir · 5–7'],['guard','Parada','⛨','Reduce el próximo golpe'],['ember','Ascua arcana','✧','Daño mágico · 5 esencia']]},
+ staff:{name:'Báculo',note:'Canaliza esencia: hechizos más potentes y curación.',attacks:[['bolt','Rayo arcano','✧','Daño mágico · 3 esencia'],['mend','Sanación','✚','Recupera vida · 5 esencia'],['frost','Prisión de escarcha','❄','Ata y hiere · 4 esencia'],['ward','Égida rúnica','⬡','Reduce daño · 3 esencia']]},
+ bow:{name:'Arco',note:'Precisión y distancia: marca al rival antes de perforar.',attacks:[['shot','Flecha veloz','➶','Daño seguro · 8–11'],['mark','Tiro de caza','⌖','Marca y debilita · 7–9'],['volley','Lluvia de flechas','⋰','Tres impactos · 4 esencia'],['evade','Paso ligero','↗','Esquiva el próximo ataque']]}
+};
+const state={wave:0,turn:1,level:1,hp:36,maxHp:36,mp:18,maxMp:18,xp:0,nextXp:30,potions:2,weapon:'sword',enemyHp:48,enemyMax:48,enemyMove:0,enemyStatus:'',statusTurns:0,guard:0,evasion:false,focus:0,stunned:false,busy:false,over:false,won:false,sound:false};
+const $=s=>document.querySelector(s);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function currentEnemy(){return enemies[state.wave]}
+function setLog(text,turn='TU TURNO'){$('#logText').textContent=text;$('#turnLabel').textContent=turn}
+function update(){
+ const e=currentEnemy();
+ $('#chapterTitle').textContent=state.wave===0?'El guardián de la cripta':state.wave===1?'La bruja de la ceniza':'El último sello';
+ $('#progressText').innerHTML=`ENCUENTRO &nbsp; 0${state.wave+1} <span style="color:#645b56">/</span> 03`;
+ $('#sceneLabel').textContent=e.scene;$('#enemyName').textContent=e.name;$('#enemyType').textContent=e.type;$('#enemyTrait').textContent=e.trait;
+ $('#enemyHpText').textContent=`${Math.max(0,state.enemyHp)} / ${state.enemyMax} PV`;
+ $('#enemyHpBar').style.width=`${clamp(state.enemyHp/state.enemyMax*100,0,100)}%`;
+ $('#hpText').textContent=`${state.hp} / ${state.maxHp}`;$('#hpBar').style.width=`${state.hp/state.maxHp*100}%`;
+ $('#mpText').textContent=`${state.mp} / ${state.maxMp}`;$('#mpBar').style.width=`${state.mp/state.maxMp*100}%`;
+ $('#xpText').textContent=`${state.xp} / ${state.nextXp}`;$('#xpBar').style.width=`${state.xp/state.nextXp*100}%`;
+ $('#potionText').textContent=`${state.potions} disponible${state.potions===1?'':'s'}`;
+ $('#guardText').textContent=state.guard?'Preparada':state.evasion?'Paso ligero':'Sin defensa';$('#levelText').textContent=`NIVEL ${state.level}`;
+ $('#enemyLevel').textContent=state.wave===2?'JEFE · N. 4':state.wave===1?'ÉLITE · N. 3':'ÉLITE · N. 2';
+ const move=e.moves[state.enemyMove%e.moves.length];$('#intentText').textContent=move.tell;$('#intentBubble').innerHTML=`${move.label} <b>${move.short}</b>`;
+ $('#enemyStatus').textContent=state.enemyStatus?`${state.enemyStatus} · ${state.statusTurns}`:'';
+ document.querySelectorAll('.weapon-btn').forEach(b=>b.classList.toggle('active',b.dataset.weapon===state.weapon));
+ $('#weaponNote').textContent=styles[state.weapon].note;
+ $('#bladeArt').style.opacity=state.weapon==='staff'?.22:state.weapon==='bow'?.45:.78;
+ $('#bladeArt').style.transform=state.weapon==='staff'?'rotate(-20deg) scale(.8)':state.weapon==='bow'?'rotate(68deg) scale(.74)':'rotate(22deg)';
+ renderActions();renderEnemy();
+}
+function renderEnemy(){
+ const colors=['#34333a','#45312f','#272832'],accent=['#dfad70','#d16c4d','#a78add'];const c=colors[state.wave],a=accent[state.wave];
+ const head=state.wave===1?'<path d="M103 86 Q68 52 89 33 Q107 8 130 34 Q147 56 123 82 L138 69 143 37 151 27 147 74 131 91" fill="#211b1d" stroke="#aa6548" stroke-width="4"/>':'<path d="M91 46 Q95 17 120 17 Q146 17 148 49 L141 76 101 76Z" fill="#29282c" stroke="#6e625e" stroke-width="4"/>';
+ const eyes=state.wave===1?'<path d="M99 48l12-3m19 0 11 5" stroke="#ff8352" stroke-width="5"/>':'<path d="M101 50h12m20 0h12" stroke="'+a+'" stroke-width="5" filter="url(#glow)"/>';
+ const weapon=state.wave===0?'<path d="M48 124l-27 90m-5-3 17 8m-11-2 10-19 18-51" fill="none" stroke="#9a8b7d" stroke-width="7"/>':state.wave===1?'<path d="M175 98 Q213 140 173 190" fill="none" stroke="#d17953" stroke-width="5"/><path d="M179 106l34 25" stroke="#e9b46b" stroke-width="3"/>':'<path d="M184 55l31 115m-40-5 46-8" stroke="#a99c8c" stroke-width="10"/> ';
+ $('#enemyArt').innerHTML=`<svg class="enemy-svg" viewBox="0 0 240 330" role="img" aria-label="${currentEnemy().name}"><defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="121" cy="309" rx="77" ry="13" fill="#060609" opacity=".8"/><path d="M82 103L57 125 71 209 83 246 157 246 178 203 179 128 151 104Z" fill="${c}" stroke="#645b58" stroke-width="5"/><path d="M88 109l32 21 29-20-10 45-25 16-27-19Z" fill="#4b4648"/><path d="M79 142L45 177 59 196 92 174m66-31 31 34-15 19-28-28" fill="${c}" stroke="#76675d" stroke-width="8" stroke-linejoin="round"/><path d="M91 239l-8 56 25 6 16-54 15 54 24-5-9-60" fill="#29282c" stroke="#746862" stroke-width="6"/><path d="M91 294l-14 8 2 9 37 1 4-8-12-8m39-1 14 6 15 9-4 7-39-1-3-7Z" fill="#211f23" stroke="#8c7c6e" stroke-width="3"/>${head}${eyes}${weapon}<path d="M76 128l39 25 38-25" fill="none" stroke="${a}" stroke-width="3" opacity=".7"/><path d="M108 153l12 16 13-16" fill="none" stroke="#171619" stroke-width="5"/></svg>`;
+}
+function renderActions(){
+ const base=styles[state.weapon].attacks;
+ const acts=[...base,['potion','Beber elixir','◉',`${state.potions} restante${state.potions===1?'':'s'} · recupera 14 PV`]];
+ $('#actions').innerHTML=acts.map(([id,name,icon,desc],i)=>{
+  const costs={ember:5,bolt:3,mend:5,frost:4,ward:3,volley:4};const cost=costs[id]||0;
+  const disabled=state.busy||state.over||(cost>state.mp)|| (id==='potion'&&state.potions<1)||(id==='potion'&&state.hp===state.maxHp);
+  return `<button class="action-btn ${['slash','bolt','shot'].includes(id)?'primary':''}" data-action="${id}" ${disabled?'disabled':''}><span class="action-icon">${icon}</span><span class="action-title">${name}</span><span class="action-key">${i+1}</span>${cost?`<span class="action-cost">${cost} ✧</span>`:''}<div class="action-desc">${desc}</div></button>`;
+ }).join('');
+}
+function playTone(freq=240,duration=.1){if(!state.sound)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(.055,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);osc.onended=()=>ctx.close()}catch(e){}}
+let toastTimer;
+function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1700)}
+function damageEnemy(amount,kind='steel'){
+ let dmg=amount;
+ if(state.enemyStatus==='Marcado'){dmg+=4;state.enemyStatus='';state.statusTurns=0}
+ if(state.wave===0&&kind==='steel')dmg=Math.max(1,dmg-1);
+ if(state.weapon==='staff'&&kind==='magic')dmg+=2;
+ dmg=Math.max(1,dmg);state.enemyHp=Math.max(0,state.enemyHp-dmg);
+ $('#enemyArt').classList.remove('hit');void $('#enemyArt').offsetWidth;$('#enemyArt').classList.add('hit');playTone(kind==='magic'?480:170,.13);
+ return dmg;
+}
+function perform(id){
+ if(state.busy||state.over)return;
+ const costs={ember:5,bolt:3,mend:5,frost:4,ward:3,volley:4};const cost=costs[id]||0;
+ if(cost>state.mp){toast('No tienes esencia suficiente.');return}
+ if(id==='potion'&&(state.potions<1||state.hp===state.maxHp))return;
+ state.busy=true;state.mp-=cost;let msg='';
+ const roll=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+ switch(id){
+  case'slash':{let dmg=damageEnemy(roll(9,12),'steel');msg=`Tu tajo encuentra una abertura: ${dmg} de daño.`;break}
+  case'bash':{let dmg=damageEnemy(roll(5,7),'steel');state.stunned=Math.random()<.48;msg=state.stunned?`El escudo impacta (${dmg}) y desequilibra al guardián.`:`El escudo golpea con fuerza: ${dmg} de daño.`;break}
+  case'guard':state.guard=7;msg='Alzas el escudo. Reducirás el próximo impacto en 7.';break;
+  case'ember':{let dmg=damageEnemy(roll(9,12),'magic');msg=`Una ascua azul estalla contra el rival: ${dmg} de daño.`;break}
+  case'bolt':{let dmg=damageEnemy(roll(11,14),'magic');msg=`El báculo descarga un rayo arcano: ${dmg} de daño.`;break}
+  case'mend':{let healed=Math.min(11,state.maxHp-state.hp);state.hp+=healed;msg=`La luz del báculo cierra tus heridas. Recuperas ${healed} PV.`;$('#hero-card').classList.add('heal-flash');setTimeout(()=>$('#hero-card').classList.remove('heal-flash'),550);break}
+  case'frost':{let dmg=damageEnemy(roll(7,10),'magic');state.enemyStatus='Escarchado';state.statusTurns=1;msg=`El hielo muerde (${dmg}) y atrapa al enemigo en la escarcha.`;break}
+  case'ward':state.guard=9;msg='Un círculo de runas te envuelve. Reducirás el próximo impacto en 9.';break;
+  case'shot':{let dmg=damageEnemy(roll(8,11)+(state.focus?5:0),'ranged');state.focus=0;msg=`La flecha silba certera: ${dmg} de daño.`;break}
+  case'mark':{let dmg=damageEnemy(roll(7,9),'ranged');state.enemyStatus='Marcado';state.statusTurns=1;msg=`La flecha de caza (${dmg}) marca un punto débil: tu próximo ataque hará +4.`;break}
+  case'volley':{let dmg=damageEnemy(roll(12,16),'ranged');msg=`Tres flechas llueven sobre el enemigo: ${dmg} de daño.`;break}
+  case'evade':state.evasion=true;state.focus=1;msg='Te deslizas fuera de alcance. Esquivarás el siguiente ataque.';break;
+  case'potion':{state.potions--;let healed=Math.min(14,state.maxHp-state.hp);state.hp+=healed;msg=`Bebes un elixir carmesí: recuperas ${healed} PV.`;break}
+ }
+ update();setLog(msg,'ACCIÓN');
+ if(state.enemyHp<=0){setTimeout(victory,550);return}
+ setTimeout(enemyTurn,620);
+}
+function victory(){
+ if(state.over)return;
+ state.busy=false;const defeated=currentEnemy().name;const reward=state.wave===2?24:16;
+ state.xp+=reward;let leveled=false;
+ while(state.xp>=state.nextXp){state.xp-=state.nextXp;state.level++;state.nextXp+=20;state.maxHp+=7;state.maxMp+=3;state.hp=Math.min(state.maxHp,state.hp+10);state.mp=Math.min(state.maxMp,state.mp+6);leveled=true}
+ if(state.wave<2){state.hp=Math.min(state.maxHp,state.hp+7);state.mp=Math.min(state.maxMp,state.mp+4);state.potions=Math.min(3,state.potions+1);setLog(`${defeated} cae. +${reward} XP; recuperas fuerzas antes de avanzar.`,leveled?'¡NIVEL NUEVO!':'VICTORIA');toast(leveled?'¡Has subido de nivel!':`+${reward} XP · +1 elixir`);state.wave++;state.enemyMax=enemies[state.wave].max;state.enemyHp=state.enemyMax;state.enemyMove=0;state.enemyStatus='';state.statusTurns=0;state.guard=0;state.evasion=false;state.stunned=false;state.turn=1;update();return}
+ state.over=true;state.won=true;setLog(`El sello se rompe. ${defeated} desaparece entre la ceniza.`,'EL VELO HA CAÍDO');update();setTimeout(()=>showModal(true),350);
+}
+function showModal(win){
+ const text=win?`Las ruinas callan. Has sobrevivido a los tres guardianes y el Velo se disipa sobre Valebris.`:`Aren cae entre las piedras antiguas. Los guardianes vuelven a dormir… por ahora.`;
+ $('#overlay').innerHTML=`<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-kicker">${win?'Crónica completada':'El destino aguarda'}</div><h2>${win?'El Velo se rompe':'La sombra te reclama'}</h2><p>${text}</p><div class="modal-stats"><span>✦ Nivel ${state.level}</span><span>⚔ ${state.wave+1} encuentros</span><span>◈ ${state.xp} XP</span></div><button class="modal-btn" id="restartBtn">${win?'Volver a jugar':'Intentarlo de nuevo'}</button></div></div>`;
+ $('#restartBtn').addEventListener('click',restart);
+}
+function restart(){
+ Object.assign(state,{wave:0,turn:1,level:1,hp:36,maxHp:36,mp:18,maxMp:18,xp:0,nextXp:30,potions:2,weapon:'sword',enemyHp:48,enemyMax:48,enemyMove:0,enemyStatus:'',statusTurns:0,guard:0,evasion:false,focus:0,stunned:false,busy:false,over:false,won:false});
+ $('#overlay').innerHTML='';setLog('El guardián despierta. Elige tu arma y prepara el primer golpe.');update();
+}
+document.querySelectorAll('.weapon-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ if(state.busy||state.over)return;
+ if(state.weapon!==btn.dataset.weapon){state.weapon=btn.dataset.weapon;update();toast(`Estilo equipado: ${styles[state.weapon].name}`);playTone(300,.09)}
+}));
+$('#actions').addEventListener('click',ev=>{const btn=ev.target.closest('[data-action]');if(btn&&!btn.disabled)perform(btn.dataset.action)});
+$('#soundBtn').addEventListener('click',()=>{state.sound=!state.sound;$('#soundBtn').textContent=state.sound?'♫':'♩';$('#soundBtn').title=state.sound?'Desactivar sonido':'Activar sonido';toast(state.sound?'Efectos activados':'Efectos desactivados');playTone(440,.1)});
+document.addEventListener('keydown',ev=>{
+ if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+ if(['1','2','3','4','5'].includes(ev.key)){const b=$(`[data-action]:nth-child(${Number(ev.key)})`);if(b&&!b.disabled)perform(b.dataset.action)}
+ if(ev.key.toLowerCase()==='m')$('#soundBtn').click();
+});
+update();
+}
+function enemyTurn(){
+ if(state.over)return;
+ const e=currentEnemy();
+ if(state.stunned){state.stunned=false;state.enemyMove++;state.turn++;state.busy=false;setLog('El enemigo pierde el equilibrio; no logra atacarte.','RIVAL INTERRUMPIDO');update();return}
+ if(state.enemyStatus==='Escarchado'&&state.statusTurns>0){state.statusTurns--;if(!state.statusTurns)state.enemyStatus='';state.enemyMove++;state.turn++;state.busy=false;setLog('La escarcha inmoviliza al rival. Ganas un turno.','RIVAL ATRAPADO');update();return}
+ const move=e.moves[state.enemyMove%e.moves.length];let dmg=move.damage;
+ if(state.wave===2&&state.enemyHp<state.enemyMax/2)dmg+=2;
+ if(state.evasion){state.evasion=false;dmg=0;setLog(`Esquivas ${move.name.toLowerCase()} con un paso preciso.`, 'ATAQUE ESQUIVADO');playTone(360,.08)}
+ else if(state.guard){dmg=Math.max(1,dmg-state.guard);state.guard=0;state.hp=Math.max(0,state.hp-dmg);setLog(`Tu guardia absorbe parte del golpe. Recibes ${dmg} de daño.`, 'TE ATACAN');playTone(110,.16)}
+ else{state.hp=Math.max(0,state.hp-dmg);setLog(`${move.name}: recibes ${dmg} de daño.`, 'TE ATACAN');playTone(95,.18)}
+ $('#hero-card').classList.add('shake');setTimeout(()=>$('#hero-card').classList.remove('shake'),350);
+ state.enemyMove++;state.turn++;state.busy=false;update();
+ if(state.hp<=0){state.over=true;setTimeout(()=>showModal(false),450)}
+}
+
+function victory(){
+ if(state.over)return;
+ state.busy=false;const defeated=currentEnemy().name;const reward=state.wave===2?24:16;
+ state.xp+=reward;let leveled=false;
+ while(state.xp>=state.nextXp){state.xp-=state.nextXp;state.level++;state.nextXp+=20;state.maxHp+=7;state.maxMp+=3;state.hp=Math.min(state.maxHp,state.hp+10);state.mp=Math.min(state.maxMp,state.mp+6);leveled=true}
+ if(state.wave<2){state.hp=Math.min(state.maxHp,state.hp+7);state.mp=Math.min(state.maxMp,state.mp+4);state.potions=Math.min(3,state.potions+1);setLog(`${defeated} cae. +${reward} XP; recuperas fuerzas antes de avanzar.`,leveled?'¡NIVEL NUEVO!':'VICTORIA');toast(leveled?'¡Has subido de nivel!':`+${reward} XP · +1 elixir`);state.wave++;state.enemyMax=enemies[state.wave].max;state.enemyHp=state.enemyMax;state.enemyMove=0;state.enemyStatus='';state.statusTurns=0;state.guard=0;state.evasion=false;state.stunned=false;state.turn=1;update();return}
+ state.over=true;state.won=true;setLog(`El sello se rompe. ${defeated} desaparece entre la ceniza.`,'EL VELO HA CAÍDO');update();setTimeout(()=>showModal(true),350);
+}
+function showModal(win){
+ const text=win?`Las ruinas callan. Has sobrevivido a los tres guardianes y el Velo se disipa sobre Valebris.`:`Aren cae entre las piedras antiguas. Los guardianes vuelven a dormir… por ahora.`;
+ $('#overlay').innerHTML=`<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-kicker">${win?'Crónica completada':'El destino aguarda'}</div><h2>${win?'El Velo se rompe':'La sombra te reclama'}</h2><p>${text}</p><div class="modal-stats"><span>✦ Nivel ${state.level}</span><span>⚔ ${state.wave+1} encuentros</span><span>◈ ${state.xp} XP</span></div><button class="modal-btn" id="restartBtn">${win?'Volver a jugar':'Intentarlo de nuevo'}</button></div></div>`;
+ $('#restartBtn').addEventListener('click',restart);
+}
+function restart(){
+ Object.assign(state,{wave:0,turn:1,level:1,hp:36,maxHp:36,mp:18,maxMp:18,xp:0,nextXp:30,potions:2,weapon:'sword',enemyHp:48,enemyMax:48,enemyMove:0,enemyStatus:'',statusTurns:0,guard:0,evasion:false,focus:0,stunned:false,busy:false,over:false,won:false});
+ $('#overlay').innerHTML='';setLog('El guardián despierta. Elige tu arma y prepara el primer golpe.');update();
+}
+document.querySelectorAll('.weapon-btn').forEach(btn=>btn.addEventListener('click',()=>{if(state.busy||state.over)return;if(state.weapon!==btn.dataset.weapon){state.weapon=btn.dataset.weapon;update();toast(`Estilo equipado: ${styles[state.weapon].name}`);playTone(300,.09)}}));
+$('#actions').addEventListener('click',ev=>{const btn=ev.target.closest('[data-action]');if(btn&&!btn.disabled)perform(btn.dataset.action)});
+$('#soundBtn').addEventListener('click',()=>{state.sound=!state.sound;$('#soundBtn').textContent=state.sound?'♫':'♩';$('#soundBtn').title=state.sound?'Desactivar sonido':'Activar sonido';toast(state.sound?'Efectos activados':'Efectos desactivados');playTone(440,.1)});
+document.addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey)return;if(['1','2','3','4','5'].includes(ev.key)){const b=$(`[data-action]:nth-child(${Number(ev.key)})`);if(b&&!b.disabled)perform(b.dataset.action)}if(ev.key.toLowerCase()==='m')$('#soundBtn').click()});
+update();
+</script>
+</body>
+</html>
